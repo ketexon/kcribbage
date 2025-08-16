@@ -1,0 +1,101 @@
+[gd_scene load_steps=8 format=3 uid="uid://d1til80eb247p"]
+
+[ext_resource type="Script" uid="uid://de5c2ic5223ve" path="res://game/hand.gd" id="1_h7iqs"]
+[ext_resource type="PackedScene" uid="uid://bi7ldqp8k8g73" path="res://card/hand_card.tscn" id="2_h7iqs"]
+[ext_resource type="Script" uid="uid://d1u4v38otw0ao" path="res://util/camera_positioner.gd" id="3_4fuuu"]
+[ext_resource type="PackedScene" uid="uid://dx2suuov3caov" path="res://card/card.tscn" id="4_y36n6"]
+[ext_resource type="Script" uid="uid://4y3krqmuxjfd" path="res://game/crib.gd" id="5_dakft"]
+[ext_resource type="Script" uid="uid://db2qgsu04ui72" path="res://game/cribbage_controls.gd" id="5_dxrkv"]
+[ext_resource type="Script" uid="uid://2oi8em3pjur8" path="res://game/starter.gd" id="6_u5opy"]
+
+[node name="Node2D" type="Node2D"]
+texture_filter = 1
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="PlayerCardsAnchor" type="Node2D" parent="Camera2D" node_paths=PackedStringArray("camera", "target")]
+position = Vector2(0, 640)
+script = ExtResource("3_4fuuu")
+camera = NodePath("..")
+target = NodePath(".")
+anchor = Vector2(0.5, 1)
+
+[node name="PlayerCards" type="Node2D" parent="Camera2D/PlayerCardsAnchor" node_paths=PackedStringArray("crib", "deck")]
+position = Vector2(0, -100)
+script = ExtResource("1_h7iqs")
+crib = NodePath("../../CribAnchor/Crib")
+card_scene = ExtResource("2_h7iqs")
+deck = NodePath("../../DeckAnchor/Deck")
+
+[node name="EnemyCardsAnchor" type="Node2D" parent="Camera2D" node_paths=PackedStringArray("camera", "target")]
+position = Vector2(0, -640)
+script = ExtResource("3_4fuuu")
+camera = NodePath("..")
+target = NodePath(".")
+anchor = Vector2(0.5, 0)
+
+[node name="EnemyCards" type="Node2D" parent="Camera2D/EnemyCardsAnchor" node_paths=PackedStringArray("crib", "deck")]
+position = Vector2(0, 100)
+rotation = 3.14159
+script = ExtResource("1_h7iqs")
+crib = NodePath("../../CribAnchor/Crib")
+card_scene = ExtResource("2_h7iqs")
+is_player = false
+deck = NodePath("../../DeckAnchor/Deck")
+
+[node name="DeckAnchor" type="Node2D" parent="Camera2D" node_paths=PackedStringArray("camera", "target")]
+position = Vector2(-360, 0)
+script = ExtResource("3_4fuuu")
+camera = NodePath("..")
+target = NodePath(".")
+anchor = Vector2(0, 0.5)
+
+[node name="Deck" type="Node2D" parent="Camera2D/DeckAnchor"]
+position = Vector2(30, 0)
+
+[node name="Card" parent="Camera2D/DeckAnchor/Deck" instance=ExtResource("4_y36n6")]
+
+[node name="CribAnchor" type="Node2D" parent="Camera2D" node_paths=PackedStringArray("camera", "target")]
+position = Vector2(-360, 100)
+script = ExtResource("3_4fuuu")
+camera = NodePath("..")
+target = NodePath(".")
+anchor = Vector2(0, 0.5)
+offset = Vector2(0, 100)
+
+[node name="Crib" type="Node2D" parent="Camera2D/CribAnchor"]
+position = Vector2(30, 0)
+script = ExtResource("5_dakft")
+
+[node name="StarterAnchor" type="Node2D" parent="Camera2D" node_paths=PackedStringArray("camera", "target")]
+position = Vector2(-360, -100)
+script = ExtResource("3_4fuuu")
+camera = NodePath("..")
+target = NodePath(".")
+anchor = Vector2(0, 0.5)
+offset = Vector2(0, -100)
+
+[node name="Starter" type="Node2D" parent="Camera2D/StarterAnchor"]
+position = Vector2(30, 0)
+script = ExtResource("6_u5opy")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("add_to_crib_button")]
+script = ExtResource("5_dxrkv")
+add_to_crib_button = NodePath("HBoxContainer/AddToCribButton")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -100.0
+offset_right = -8.0
+offset_bottom = -8.0
+size_flags_vertical = 8
+alignment = 1
+
+[node name="AddToCribButton" type="Button" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+text = "Add to crib"

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b0vr0td3umrxy"]
+
+[ext_resource type="Script" uid="uid://cfr1k5av5ejqm" path="res://net/cribbage_server.gd" id="1_hsfyd"]
+
+[node name="CribbageServer" type="Node"]
+script = ExtResource("1_hsfyd")

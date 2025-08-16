@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://bi7ldqp8k8g73"]
+
+[ext_resource type="Texture2D" uid="uid://cp20l7wigh0xj" path="res://card/cardsLarge_tilemap_packed.png" id="1_mer6w"]
+[ext_resource type="Script" uid="uid://bc8kw4kpm4m3d" path="res://card/hand_card.gd" id="1_wjj05"]
+[ext_resource type="Script" uid="uid://dntauamk6847i" path="res://state/card_type.gd" id="3_jupk7"]
+
+[sub_resource type="Resource" id="Resource_jupk7"]
+script = ExtResource("3_jupk7")
+suit = 1
+rank = 14
+metadata/_custom_type_script = "uid://dntauamk6847i"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mer6w"]
+size = Vector2(40, 58)
+
+[node name="Card" type="Node2D" node_paths=PackedStringArray("area_2d", "sprite")]
+script = ExtResource("1_wjj05")
+area_2d = NodePath("Area2D")
+sprite = NodePath("Sprite2D")
+blank_card_type = SubResource("Resource_jupk7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_mer6w")
+hframes = 14
+vframes = 4
+frame = 27
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_mer6w")

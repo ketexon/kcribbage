@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://mle2khwplgpt"]
+
+[ext_resource type="Script" uid="uid://cvfdkcikm61pu" path="res://test/hand_state_test.gd" id="1_syuel"]
+
+[node name="Test" type="Node2D"]
+
+[node name="Node" type="Node" parent="."]
+script = ExtResource("1_syuel")

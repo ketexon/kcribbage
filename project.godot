@@ -1,0 +1,32 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="cribbage"
+run/main_scene="uid://bmmdcgmlqbcqo"
+config/features=PackedStringArray("4.4", "Forward Plus")
+
+[autoload]
+
+TweenMover="*res://util/tween_mover.gd"
+EventBus="*res://event_bus.gd"
+Modal="*res://ui/modal/modal.tscn"
+CribbageServer="*res://net/cribbage_server.tscn"
+CribbageState="*res://state/cribbage_state.gd"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+
+[gui]
+
+theme/custom="uid://hf316822owtv"

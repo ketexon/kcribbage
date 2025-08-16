@@ -1,0 +1,71 @@
+[gd_scene load_steps=4 format=3 uid="uid://bmmdcgmlqbcqo"]
+
+[ext_resource type="Script" uid="uid://duoxnc0ky7lqw" path="res://menu/menu.gd" id="1_j0t7f"]
+[ext_resource type="PackedScene" uid="uid://7siajcmlefsu" path="res://lobby/lobby.tscn" id="2_g18jx"]
+[ext_resource type="Texture2D" uid="uid://bfd3iwx4dyctw" path="res://icons/clipboard-paste-white.png" id="4_pbjm4"]
+
+[node name="Menu" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("create_lobby_button", "lobby_id", "paste_button", "join_lobby_button", "quit_button")]
+script = ExtResource("1_j0t7f")
+create_lobby_button = NodePath("VBoxContainer/CreateLobbyButton")
+lobby_id = NodePath("VBoxContainer/JoinGame/VBoxContainer/LobbyID")
+paste_button = NodePath("VBoxContainer/JoinGame/VBoxContainer/PasteButton")
+join_lobby_button = NodePath("VBoxContainer/JoinGame/JoinLobbyButton")
+quit_button = NodePath("VBoxContainer/QuitGameButton")
+lobby_scene = ExtResource("2_g18jx")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+custom_minimum_size = Vector2(200, 0)
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -54.5
+offset_right = 54.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Title" type="Label" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"Title"
+text = "KCribbage"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CreateLobbyButton" type="Button" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+focus_next = NodePath("../JoinGame/VBoxContainer/LobbyID")
+focus_previous = NodePath("../QuitGameButton")
+text = "Create Lobby"
+
+[node name="JoinGame" type="VBoxContainer" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer/JoinGame"]
+layout_mode = 2
+
+[node name="LobbyID" type="LineEdit" parent="CanvasLayer/VBoxContainer/JoinGame/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_next = NodePath("../../JoinLobbyButton")
+focus_previous = NodePath("../../../CreateLobbyButton")
+placeholder_text = "Lobby ID"
+max_length = 6
+clear_button_enabled = true
+
+[node name="PasteButton" type="Button" parent="CanvasLayer/VBoxContainer/JoinGame/VBoxContainer"]
+layout_mode = 2
+icon = ExtResource("4_pbjm4")
+
+[node name="JoinLobbyButton" type="Button" parent="CanvasLayer/VBoxContainer/JoinGame"]
+layout_mode = 2
+text = "Join Lobby"
+
+[node name="QuitGameButton" type="Button" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+focus_next = NodePath("../CreateLobbyButton")
+focus_previous = NodePath("../JoinGame/JoinLobbyButton")
+text = "Quit"

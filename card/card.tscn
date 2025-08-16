@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://dx2suuov3caov"]
+
+[ext_resource type="Texture2D" uid="uid://cp20l7wigh0xj" path="res://card/cardsLarge_tilemap_packed.png" id="1_rjlel"]
+[ext_resource type="Script" uid="uid://crrpfdv3dnleh" path="res://card/card.gd" id="2_q5obu"]
+[ext_resource type="Script" uid="uid://dntauamk6847i" path="res://state/card_type.gd" id="3_q5obu"]
+
+[sub_resource type="Resource" id="Resource_e484p"]
+script = ExtResource("3_q5obu")
+suit = 1
+rank = 14
+metadata/_custom_type_script = "uid://dntauamk6847i"
+
+[node name="Card" type="Sprite2D" node_paths=PackedStringArray("sprite")]
+texture = ExtResource("1_rjlel")
+hframes = 14
+vframes = 4
+frame = 27
+script = ExtResource("2_q5obu")
+sprite = NodePath(".")
+blank_card_type = SubResource("Resource_e484p")

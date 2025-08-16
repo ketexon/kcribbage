@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3 uid="uid://ctyyqytiwxkom"]
+
+[ext_resource type="Theme" uid="uid://hf316822owtv" path="res://theme.tres" id="1_4337v"]
+
+[node name="NotificationInstance" type="PanelContainer"]
+offset_right = 100.0
+offset_bottom = 20.0
+theme = ExtResource("1_4337v")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme = ExtResource("1_4337v")
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme = ExtResource("1_4337v")
+
+[node name="Heading" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_4337v")
+theme_type_variation = &"HeaderSmall"
+text = "His Heels"
+
+[node name="Body" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_4337v")
+theme_type_variation = &"BodyLarge"
+text = "Dealer gets 8 points"

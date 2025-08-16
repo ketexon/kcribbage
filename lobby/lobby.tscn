@@ -1,0 +1,84 @@
+[gd_scene load_steps=4 format=3 uid="uid://7siajcmlefsu"]
+
+[ext_resource type="Texture2D" uid="uid://bnle4lyd63dci" path="res://icons/copy-white.png" id="1_jtv5c"]
+[ext_resource type="Script" uid="uid://dsq5kvuy6tvjj" path="res://lobby/lobby.gd" id="1_mnguq"]
+[ext_resource type="PackedScene" uid="uid://d1til80eb247p" path="res://game/game.tscn" id="2_uj4ub"]
+
+[node name="Lobby" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("code_container", "game_id", "copy_button", "player1_status", "player2_status", "start_match_button", "waiting_for_host_label")]
+script = ExtResource("1_mnguq")
+game_scene = ExtResource("2_uj4ub")
+code_container = NodePath("LobbyMenu/VBoxContainer/CodeContainer")
+game_id = NodePath("LobbyMenu/VBoxContainer/CodeContainer/GameID")
+copy_button = NodePath("LobbyMenu/VBoxContainer/CodeContainer/CopyButton")
+player1_status = NodePath("LobbyMenu/Players/Player1")
+player2_status = NodePath("LobbyMenu/Players/Player2")
+start_match_button = NodePath("LobbyMenu/StartMatchButton")
+waiting_for_host_label = NodePath("LobbyMenu/WaitingForHostLabel")
+
+[node name="LobbyMenu" type="VBoxContainer" parent="CanvasLayer"]
+custom_minimum_size = Vector2(200, 0)
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -0.5
+offset_right = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/LobbyMenu"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/LobbyMenu/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "Lobby"
+horizontal_alignment = 1
+
+[node name="CodeContainer" type="HBoxContainer" parent="CanvasLayer/LobbyMenu/VBoxContainer"]
+visible = false
+layout_mode = 2
+
+[node name="GameID" type="Label" parent="CanvasLayer/LobbyMenu/VBoxContainer/CodeContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"HeaderSmall"
+text = "682d58c4-7d35-4208-99f6-ce773c0230b7"
+horizontal_alignment = 1
+
+[node name="CopyButton" type="Button" parent="CanvasLayer/LobbyMenu/VBoxContainer/CodeContainer"]
+layout_mode = 2
+icon = ExtResource("1_jtv5c")
+
+[node name="Players" type="HBoxContainer" parent="CanvasLayer/LobbyMenu"]
+layout_mode = 2
+
+[node name="Player1" type="Label" parent="CanvasLayer/LobbyMenu/Players"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Player1
+Joined"
+horizontal_alignment = 1
+
+[node name="Player2" type="Label" parent="CanvasLayer/LobbyMenu/Players"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Player2
+Waiting"
+horizontal_alignment = 1
+
+[node name="StartMatchButton" type="Button" parent="CanvasLayer/LobbyMenu"]
+visible = false
+layout_mode = 2
+disabled = true
+text = "Start Match"
+
+[node name="WaitingForHostLabel" type="Label" parent="CanvasLayer/LobbyMenu"]
+visible = false
+layout_mode = 2
+text = "Waiting for host..."
+horizontal_alignment = 1
